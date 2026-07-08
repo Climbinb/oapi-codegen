@@ -337,13 +337,6 @@ func (r RequestBodyDefinition) TypeDef() string {
 	return r.Schema.TypeDecl()
 }
 
-// Returns whether the body is a custom inline type, or pre-defined. This is
-// poorly named, but it's here for compatibility reasons post-refactoring
-// TODO: clean up the templates code, it can be simpler.
-func (r RequestBodyDefinition) CustomType() bool {
-	return r.Schema.RefType == ""
-}
-
 // When we're generating multiple functions which relate to request bodies,
 // this generates the suffix. Such as Operation DoFoo would be suffixed with
 // DoFooWithXMLBody.
